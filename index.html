@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fidan Zeynalova</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="progress"></div><div class="cur-dot"></div><div class="cur-ring"></div>
+<header>
+  <div class="wrap bar">
+    <a href="#hero" class="brand"><b>FZ</b> Fidan Zeynalova</a>
+    <nav id="nav"></nav>
+    <div class="ctl">
+      <div class="lang"><button data-l="az">AZ</button><button data-l="en">EN</button></div>
+      <button id="theme" aria-label="Theme">🌙</button>
+      <a id="cv" class="btn mag" download></a>
+    </div>
+  </div>
+</header>
+<main id="app"></main>
+<dialog id="modal">
+  <button class="x" onclick="this.closest('dialog').close()" aria-label="Close">✕</button>
+  <div class="thumb big">🏅</div>
+  <h3 id="m-t"></h3><p id="m-d"></p><small id="m-id"></small>
+  <a id="m-v" class="btn" target="_blank" rel="noopener"></a>
+</dialog>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
