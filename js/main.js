@@ -1,6 +1,6 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const load = (k, d) => { try { return localStorage.getItem(k) || d } catch (e) { return d } };
-const save = (k, v) => { try { localStorage.setItem(k, v) } catch (e) {} };
+const save = (k, v) => { try { localStorage.setItem(k, v) } catch (e) { } };
 const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
 let lang = load('fz_lang', 'az'), theme = load('fz_theme', matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'), io, tt;
 const t = o => o[lang] ?? o.az;
@@ -35,18 +35,20 @@ function render() {
   <section id="skills" class="wrap">${head('skills')}
     <div class="grid g3">${D.skills.map((c, i) => `<article class="card rv" style="--d:${i * .08}s"><h3><span class="ic">${c.i}</span>${t(c)}</h3><div class="chips">${chips(c.items)}</div></article>`).join('')}
     <article class="card rv"><h3>${u.soft}</h3><div class="chips">${chips(D.soft.map(s => s.i + ' ' + t(s)))}</div></article></div></section>
-  <section id="experience" class="wrap">${head('experience')}<div class="tl">${D.exp.map((j, i) => `
-    <article class="card rv" style="--d:${i * .1}s"><span class="dot"></span><div class="row"><div><h3>${t(j)}</h3><em>${j.co}</em></div><small>${j.per}</small></div>
-    <ul>${j.b[lang].map(x => `<li>${x}</li>`).join('')}</ul></article>`).join('')}</div></section>
   <section id="education" class="wrap">${head('education')}<div class="grid g2">${D.edu.map((e, i) => `
     <article class="card rv" style="--d:${i * .08}s"><div class="row"><div><h3>${t(e)}</h3><em>${e.org}</em></div><small>${e.per}</small></div></article>`).join('')}</div></section>
   <section id="certs" class="wrap">${head('certs')}<div class="grid g3">${D.certs.map((c, i) => `
-    <article class="card rv" role="button" tabindex="0" data-cert="${i}" style="--d:${i * .1}s"><div class="thumb">${c.i}</div><h3>${c.title}</h3><em>${c.issuer} • ${c.date}</em></article>`).join('')}</div></section>
+    <article class="card rv" role="button" tabindex="0" data-cert="${i}" style="--d:${i * .1}s"><div class="thumb">${c.i}${c.img ? `<img src="${c.img}" alt="" onerror="this.remove()">` : ''}</div><h3>${c.title}</h3><em>${c.issuer} • ${c.date}</em></article>`).join('')}</div></section>
   <section id="projects" class="wrap">${head('projects')}<div class="grid g2">${D.projects.map((p, i) => `
     <article class="card rv" style="--d:${i * .1}s"><div class="thumb">${p.i}</div><h3>${t(p)}</h3><p>${t(p.d)}</p>
     <div class="chips">${chips(p.tech)}</div><div class="links"><a href="${p.gh}" target="_blank" rel="noopener">GitHub ↗</a><a href="${p.demo}" target="_blank" rel="noopener">Demo ↗</a></div></article>`).join('')}</div></section>
   <section id="vol" class="wrap">${head('vol')}<div class="grid g2">${D.vol.map((v, i) => `
-    <article class="card rv" style="--d:${i * .1}s"><div class="row"><div><h3>${v.i} ${t(v)}</h3><em>${v.org}</em></div><small>${v.date}</small></div></article>`).join('')}</div></section>
+    <article class="card rv" style="--d:${i * .1}s">
+      <div class="thumb tall">${v.i}${v.img ? `<img src="${v.img}" alt="" onerror="this.remove()">` : ''}</div>
+      <div class="row"><div><h3>${t(v)}</h3><em>${v.org}</em></div><small>${v.date}</small></div>
+      <p>${t(v.d)}</p>
+      ${v.link ? `<div class="links"><a href="${v.link}" target="_blank" rel="noopener">LinkedIn ↗</a></div>` : ''}
+    </article>`).join('')}</div></section>
   <section id="contact" class="wrap"><div class="about contact rv"><div>
     <small>${u.sec.contact[0]}</small><h2>${u.sec.contact[1]}</h2>
     <a class="cl" href="mailto:${SITE.email}">✉️ ${SITE.email}</a><a class="cl" href="${SITE.linkedin}" target="_blank" rel="noopener">💼 LinkedIn</a><a class="cl" href="${SITE.github}" target="_blank" rel="noopener">💻 GitHub</a></div>
@@ -102,7 +104,10 @@ $$('[data-l]').forEach(b => b.onclick = () => { lang = b.dataset.l; save('fz_lan
 
 const openCert = i => {
   const c = DATA.certs[i]; $('#m-t').textContent = c.title; $('#m-d').textContent = `${c.issuer} • ${c.date}`;
-  $('#m-id').textContent = c.id; $('#m-v').href = c.url; $('.big').textContent = c.i; $('#modal').showModal();
+  $('#m-id').textContent = c.id;
+  $('.big').innerHTML = c.i + (c.img ? `<img src="${c.img}" alt="">` : '');
+  $('#m-v').href = c.url || '#'; $('#m-v').style.display = c.url ? '' : 'none';
+  $('#modal').showModal();
 };
 document.addEventListener('click', e => { const c = e.target.closest('[data-cert]'); if (c) openCert(+c.dataset.cert) });
 document.addEventListener('keydown', e => { const c = e.target.closest && e.target.closest('[data-cert]'); if (c && e.key === 'Enter') openCert(+c.dataset.cert) });

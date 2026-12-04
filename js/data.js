@@ -3,7 +3,7 @@
    ============================================================ */
 const SITE = {
   name: "Fidan Zeynalova", initials: "FZ",
-  photo: "assets/images/wallpaper.jpg",   
+  photo: "assets/images/main.png",
   cv: "assets/pdf/Fidan_Zeynalova_Az.pdf",         // CV PDF faylınız
   email: "fidanzeynalova2005@example.com",
   linkedin: "https://www.linkedin.com/in/fidanzeynalovaa/",
@@ -45,10 +45,9 @@ const DATA = {
     en: "I turn complex business data into clear dashboards with SQL, Power BI and Python, while keeping IT infrastructure running and resolving incidents within SLA."
   },
   skills: [
-    { i: "🌐", az: "Frontend", en: "Frontend", items: ["HTML5", "CSS3", "JavaScript", "Tailwind"] },
-    { i: "🐍", az: "Skriptlər", en: "Scripting", items: ["Python (Pandas)", "PowerShell", "Bash", "REST API"] },
-    { i: "🗄️", az: "Verilənlər bazası", en: "Database", items: ["PostgreSQL", "MS SQL", "MySQL", "ETL"] },
-    { i: "🛠️", az: "IT Support", en: "IT Support", items: ["Active Directory", "Jira SM", "Linux / Windows", "Git"] },
+    { i: "🌐", az: "Frontend", en: "Frontend", items: ["HTML5", "CSS3", "JavaScript", "Tailwind","React","Node.js"] },
+    { i: "🗄️", az: "Verilənlər bazası", en: "Database", items: ["Power BI", "Excell", "MySQL", "Python"] },
+    { i: "🛠️", az: "IT Support", en: "IT Support", items: ["Active Directory", "OutLook", "Windows", "Git"] },
     { i: "📊", az: "BI alətləri", en: "BI tools", items: ["Power BI", "Tableau", "Excel (VBA)", "Figma"] }
   ],
   soft: [
@@ -58,33 +57,41 @@ const DATA = {
     { i: "⏱️", az: "Vaxt idarəetməsi", en: "Time management" },
     { i: "🎓", az: "Mentorluq", en: "Mentoring" }
   ],
-  exp: [
-    { co: "Şirkət adı 1", az: "Senior Data Analitik", en: "Senior Data Analyst", per: "2023 — ...",
-      b: { az: ["Power BI və SQL ilə hesabatları avtomatlaşdırıb hesabat müddətini 65% azaltdım.", "Python ilə tiket kateqorizasiyasını avtomatlaşdırdım."], en: ["Automated KPI dashboards in Power BI & SQL, cutting reporting time by 65%.", "Built Python scripts for ticket triage."] } },
-    { co: "Şirkət adı 2", az: "Data Analitik", en: "Data Analyst", per: "2021 — 2023",
-      b: { az: ["Churn analizləri ilə saxlama kampaniyalarının effektivliyini 18% artırdım.", "PostgreSQL sorğularını optimallaşdırdım."], en: ["Churn analyses improved retention ROI by 18%.", "Optimized PostgreSQL queries 3x faster."] } },
-    { co: "Şirkət adı 3", az: "IT Support Mütəxəssisi", en: "IT Support Specialist", per: "2019 — 2021",
-      b: { az: ["250+ əməkdaş üçün AD, VPN və iş stansiyası dəstəyi.", "Onboarding təlimatları hazırladım."], en: ["Supported 250+ staff (AD, VPN, endpoints).", "Wrote onboarding runbooks."] } }
-  ],
   edu: [
-    { az: "İnformasiya Texnologiyaları (Bakalavr)", en: "B.Sc. Information Technology", org: "Universitet adı", per: "2015 — 2019" },
-    { az: "Google Data Analytics", en: "Google Data Analytics", org: "Coursera / Google", per: "2024" },
-    { az: "Power BI Data Analyst (PL-300)", en: "Power BI Data Analyst (PL-300)", org: "Microsoft Learn", per: "2023" },
-    { az: "ITIL 4 Foundation", en: "ITIL 4 Foundation", org: "AXELOS", per: "2022" }
+    { az: "İnformasiya Texnologiyaları (Bakalavr)", en: "B.Sc. Information Technology", org: "Azərbaycan Texniki Universiteti", per: "2022 — 2026" },
+    { az: "Frontend yönümlü full-stack", en: "Frontend-focused full-stack", org: "Code Academy", per: "09.2023-04.2025" },
+    { az: " Frontend Development İntern", en: " Frontend Development İntern", org: "CodeAlpha", per: "2025" },
+    { az: "Power BI Data Analyst (PL-300)", en: "Power BI Data Analyst (PL-300)", org: "İnStudy with DMA", per: "2026" },
   ],
-  certs: [
-    { i: "📈", title: "Google Data Analytics", issuer: "Google / Coursera", date: "2024", id: "ID: GDA-0000", url: "https://coursera.org" },
-    { i: "📊", title: "Power BI Data Analyst (PL-300)", issuer: "Microsoft", date: "2023", id: "ID: PL300-0000", url: "https://learn.microsoft.com" },
-    { i: "🛡️", title: "ITIL 4 Foundation", issuer: "AXELOS", date: "2022", id: "ID: ITIL4-0000", url: "https://axelos.com" }
-  ],
+certs: [
+  { i: "📈", title: "Google Data Analytics", issuer: "Google / Coursera", date: "2024", id: "ID: GDA-0000", img: "assets/images/wallpaper.jpg"},
+  { i: "📊", title: "Power BI Data Analyst (PL-300)", issuer: "Microsoft", date: "2023", id: "ID: PL300-0000", img: "assets/images/main.png", url: "https://learn.microsoft.com" },
+  { i: "📊", title: "Power BI Data Analyst (PL-300)", issuer: "Microsoft", date: "2023", id: "ID: PL300-0000", img: "assets/images/main.png", url: "https://learn.microsoft.com" },
+],
   projects: [
-    { i: "🎛️", az: "IT Tiket & SLA Paneli", en: "IT Ticket & SLA Dashboard", tech: ["Power BI", "PostgreSQL", "Python"], gh: SITE.github, demo: SITE.github,
-      d: { az: "İnsidentlərin həll müddətini və SLA pozuntularını real vaxtda izləyən panel.", en: "Dashboard tracking resolution times and SLA breaches in real time." } },
-    { i: "🔮", az: "Müştəri İtkisi (Churn) Analizi", en: "Customer Churn Analytics", tech: ["Python", "SQL", "Streamlit"], gh: SITE.github, demo: SITE.github,
-      d: { az: "Risk qruplarını müəyyən edən Python və interaktiv hesabat layihəsi.", en: "Predictive retention analysis and cohort visualization in Python." } }
+    {
+      i: "🎛️", az: "IT Tiket & SLA Paneli", en: "IT Ticket & SLA Dashboard", tech: ["Power BI", "PostgreSQL", "Python"], gh: SITE.github, demo: SITE.github,
+      d: { az: "İnsidentlərin həll müddətini və SLA pozuntularını real vaxtda izləyən panel.", en: "Dashboard tracking resolution times and SLA breaches in real time." }
+    },
+    {
+      i: "🔮", az: "Müştəri İtkisi (Churn) Analizi", en: "Customer Churn Analytics", tech: ["Python", "SQL", "Streamlit"], gh: SITE.github, demo: SITE.github,
+      d: { az: "Risk qruplarını müəyyən edən Python və interaktiv hesabat layihəsi.", en: "Predictive retention analysis and cohort visualization in Python." }
+    }
   ],
   vol: [
-    { i: "🤝", az: "Gənc Analitiklər üçün Mentorluq", en: "Data Mentorship Workshop", org: "Tech Community Baku", date: "2025" },
-    { i: "👩‍💻", az: "Women in Tech Seminarı", en: "Women in Tech Seminar", org: "Digital Volunteering", date: "2024" }
+  {
+    i: "🤝", az: "Gənc Analitiklər üçün Mentorluq", en: "Data Mentorship Workshop",
+    org: "Tech Community Baku", date: "2025",
+    img: "assets/images/main.png",
+    link: "https://www.linkedin.com/posts/...",
+    d: { az: "Tələbələrə data analitika təlimi keçdim.", en: "Ran a data analytics session for students." }
+  },
+    {
+    i: "👩‍💻", az: "Women in Tech Seminarı", en: "Women in Tech Seminar",
+    org: "Digital Volunteering", date: "2024",
+    img: "assets/images/vol2.jpg",
+    link: "https://www.linkedin.com/posts/...",
+    d: { az: "IT savadlılığı üzrə seminar təşkil etdim.", en: "Organized an IT literacy seminar." }
+  }
   ]
 };
